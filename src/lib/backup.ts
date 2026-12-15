@@ -55,7 +55,7 @@ async function collectBackupFiles(): Promise<BackupFile[]> {
   const taken = new Set<string>();
   const files: BackupFile[] = [];
 
-  const [documents, deliverables, attachments, clients, pillars, items] = await Promise.all([
+  const [documents, deliverables, attachments, clients, pillars, items, fonts] = await Promise.all([
     db.document.findMany({ include: { client: { select: { name: true } } } }),
     db.deliverable.findMany({
       include: { task: { select: { title: true, client: { select: { name: true } } } } },
@@ -66,6 +66,7 @@ async function collectBackupFiles(): Promise<BackupFile[]> {
     db.client.findMany({ where: { avatarStorageKey: { not: null } } }),
     db.portfolioPillar.findMany({ where: { coverStorageKey: { not: null } } }),
     db.portfolioMediaItem.findMany({ where: { storageKey: { not: null } } }),
+    db.editorFont.findMany({ where: { storageKey: { not: null } } }),
   ]);
 
   for (const doc of documents) {
@@ -114,6 +115,13 @@ async function collectBackupFiles(): Promise<BackupFile[]> {
       path: uniquePath(taken, `portfolio/medias/${item.id}`),
       storageKey: item.storageKey!,
       sizeBytes: item.sizeBytes ?? 0,
+    });
+  }
+  for (const font of fonts) {
+    files.push({
+      path: uniquePath(taken, `polices/${safeName(font.family)}/${safeName(font.fileName ?? font.id)}`),
+      storageKey: font.storageKey!,
+      sizeBytes: font.sizeBytes,
     });
   }
 

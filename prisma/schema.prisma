@@ -36,6 +36,11 @@ model Admin {
   gmailEmail           String?
   gmailRefreshTokenEnc String?
   gmailConnectedAt     DateTime?
+  // Google Drive, pour MIKKO EDITOR (voir src/lib/drive.ts) : connexion
+  // séparée de Gmail, pour que l'une ne casse jamais l'autre.
+  driveEmail           String?
+  driveRefreshTokenEnc String?
+  driveConnectedAt     DateTime?
   // Profil d'affichage propre à chaque admin (2026-10-20) : densité des
   // listes pour commencer, puis la personnalisation complète (couleur,
   // rubriques, colonnes, vues par défaut). Un seul objet JSON lu et validé
@@ -766,6 +771,29 @@ model NoteImage {
   sizeBytes      Int
   storageBackend String
   createdAt      DateTime @default(now())
+}
+
+// Bibliothèque de polices de MIKKO EDITOR (/admin/editeur, 2026-12-15).
+// Partagée entre les admins. Une ligne par fichier (une graisse, un style),
+// ou par famille Google Fonts (`google`, sans fichier : relayée à la demande).
+model EditorFont {
+  id             String   @id @default(cuid())
+  family         String
+  // "400", ou "100 900" pour une police variable ; liste "400;700" pour Google.
+  weight         String
+  style          String   @default("normal")
+  // Nom interne utilisé par Photoshop : c'est lui qui relie un texte de PSD à
+  // la bonne police.
+  postscriptName String?
+  google         Boolean  @default(false)
+  fileName       String?
+  storageKey     String?
+  storageBackend String?
+  mimeType       String?
+  sizeBytes      Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  @@index([family])
 }
 
 // Singleton (toujours id "settings") pour les réglages ajustables en direct

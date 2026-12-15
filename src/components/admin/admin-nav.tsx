@@ -12,6 +12,7 @@ import {
   House,
   Images,
   NotePencil,
+  PaintBrushBroad,
   Sparkle,
   Target,
   Users,
@@ -37,6 +38,8 @@ interface NavItem {
   href: string;
   label: string;
   icon: Icon;
+  /** Hors de la coquille : lien classique, sans navigation ni préchargement Next. */
+  fullPage?: boolean;
 }
 
 const NAV_GROUPS: { title: string | null; items: NavItem[] }[] = [
@@ -55,6 +58,8 @@ const NAV_GROUPS: { title: string | null; items: NavItem[] }[] = [
       { href: "/admin/taches", label: "Tâches", icon: CheckSquare },
       { href: "/admin/reseaux", label: "Réseaux", icon: ChatCircleText },
       { href: "/admin/planning", label: "Planning", icon: CalendarBlank },
+      // Application plein écran servie par une route, pas une page Next.
+      { href: "/admin/editeur", label: "MIKKO EDITOR", icon: PaintBrushBroad, fullPage: true },
     ],
   },
   {
@@ -173,7 +178,7 @@ export function AdminSidebarNav({
             ) : (
               <p className="pb-1 pl-6 pt-4 text-xs font-medium text-ink-muted">{group.title}</p>
             ))}
-          {group.items.map(({ href, label, icon: ItemIcon }) => {
+          {group.items.map(({ href, label, icon: ItemIcon, fullPage }) => {
             const active = isActive(pathname, href);
             const highlighted = active && !(href === "/admin/taches" && filtered);
             return (
@@ -181,6 +186,11 @@ export function AdminSidebarNav({
                 <Link
                   ref={active ? activeRef : undefined}
                   href={href}
+                  prefetch={fullPage ? false : undefined}
+                  onNavigate={fullPage ? (event) => {
+                    event.preventDefault();
+                    window.location.assign(href);
+                  } : undefined}
                   aria-current={highlighted ? "page" : undefined}
                   aria-label={rail ? label : undefined}
                   title={rail ? label : undefined}

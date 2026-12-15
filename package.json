@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:editeur": "node mikko-editor/build.mjs",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",

@@ -2940,6 +2940,47 @@ pas de maquette.
 - Côté admin : même affichage (version, points, comparaison) ; la
   suppression des fichiers reste dans « Gérer les fichiers de la V… ».
 
+### 4.30 MIKKO EDITOR, éditeur d'images du back-office (2026-12-15)
+
+Demandes : « copier et faire en ligne le logiciel Photopea », puis « partir des
+fonctions de Photocraft, réécrites à ta sauce », « fais les objets
+dynamiques », « garder au maximum les fonctions d'édition » à l'ouverture d'un
+PSD, « héberger les polices d'écriture », « mets-le en ligne sur mon site,
+appelle-le MIKKO EDITOR, fais un logo et prends la charte graphique », et
+enfin « ouvrir un fichier sur le Drive et y faire les exports ».
+
+Éditeur original (code, nom et interface propres au projet) : ni Photopea
+(propriétaire) ni Photocraft (Rust) n'ont été recopiés.
+
+- **Accès** : `/admin/editeur`, entrée « MIKKO EDITOR » du groupe Production.
+  Plein écran, hors de la coquille Workspace ; le logo ramène à l'admin.
+  Session admin vérifiée par la route et par chacune de ses API.
+- **PSD** : textes modifiables (styles par portion, police retrouvée par son
+  nom Photoshop), objets dynamiques avec leur fichier source, formes
+  vectorielles, masques, effets, réglages. Réécriture en PSD avec la même
+  structure. Un texte reste affiché à l'identique tant que sa police manque.
+- **Objets dynamiques** : ouvrir et modifier le contenu, remplacer, exporter,
+  convertir des calques, filtres et perspective modifiables après coup.
+  Illustrator et PDF : tracés modifiables quand c'est possible.
+- **Calque aplati** : une image opaque posée sur tout le visuel est signalée à
+  l'ouverture, avec un bouton pour la masquer (sinon les modifications faites
+  dessous ne se voient pas).
+- **Polices** : bibliothèque partagée entre admins (`EditorFont`), fichiers
+  TTF / OTF / WOFF / WOFF2 ou zip, 15 Mo par fichier, rangés dans le stockage
+  du site et inclus dans la sauvegarde complète. Google Fonts relayées par le
+  serveur, parce que la politique de sécurité n'autorise que `font-src 'self'`.
+- **Google Drive** : parcourir, chercher, ouvrir, enregistrer PSD, exports et
+  déclinaisons, créer un dossier. Connexion séparée de Gmail, même application
+  Google (voir `GUIDE_DRIVE.md`). Envoi par morceaux de 8 Mo à cause des 512 Mo
+  du conteneur ; lecture en flux.
+- **Décliner** : un visuel vers plusieurs formats, toujours en JPEG.
+- **Logo et charte** : lettrage MIKKO existant et « EDITOR » dans un cadre de
+  sélection citron ; citron, noir, Clash Display, Manrope. Fichiers
+  `public/brand/mikko-editor-*.svg`.
+- **Limites connues** : RVB 8 bits (pas de CMJN) ; biseautage, satin, motifs,
+  fusion conditionnelle et texte déformé ou sur tracé non modifiables ; pas de
+  détourage par IA ; travail en cours gardé dans le navigateur.
+
 ## Passe de nettoyage du code (2026-09-22)
 
 Demande du client : "fais une passe globale sur le code et nettoie tout,
@@ -3213,6 +3254,10 @@ Le client a explicitement délégué ces choix :
     grossit, et c'est là qu'il faudra reprendre.
 
 ## Points encore ouverts
+
+- **MIKKO EDITOR, suite possible (2026-12-15)** : ouvrir directement le visuel
+  d'une tâche et l'envoyer en nouvelle version de BAT ; biseautage, satin et
+  motifs ; export CMJN pour l'imprimeur.
 
 - **Publication automatique sur Instagram / Facebook — mise de côté le
   2026-10-22** (choix du client, « laisse de côté la connexion »). Pistes
@@ -3731,3 +3776,5 @@ Le client a explicitement délégué ces choix :
 | 2026-10-22 | "Optimise l'affichage, voir en un coup d'œil le parcours du post" + "validation à la place du client directement dans la fiche" | **Livré** : frise Idée → Rédaction → Création → Validation client → Prête → Publiée en tête de fiche, validation au nom du client depuis la frise et en brouillon, cartes du bas sans trous (section 4.28). |
 | 2026-10-22 | "Supprimer l'onglet mail, il me sert à rien finalement (juste le point de menu)" | **Fait** : entrée « Mail » retirée du menu ; les pages /admin/mail restent en place, joignables par leur adresse (section 4.24). |
 | 2026-10-22 | Lot de 7 améliorations (annotation BAT, versions, kit de marque, avis Google, modèles de tâches, note vocale, étude de cas portfolio) — choix : annotation sur images, kit en consultation pour le client, avis Google automatique 1 fois + bouton, pas de maquette | **Étape 1 livrée** : annotation des BAT sur l'image et versions V1/V2 avec comparaison (section 4.29). Étapes 2 et 3 en cours. |
+| 2026-12-15 | Éditeur d'images en ligne « façon Photopea », objets dynamiques, textes de PSD modifiables, bibliothèque de polices, nom MIKKO EDITOR, logo et charte, mise en ligne dans le back-office | **Livré** : `/admin/editeur` (section 4.30), sources dans `mikko-editor/`. |
+| 2026-12-15 | "Connexion à Google Drive : ouvrir un fichier sur le Drive et faire les exports sur le Drive également" | **Livré**, à activer : l'API Google Drive doit être activée une fois dans la console Google (`GUIDE_DRIVE.md`). |

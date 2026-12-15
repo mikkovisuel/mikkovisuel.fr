@@ -69,6 +69,7 @@ export const NAV_ITEMS = [
   { key: "taches", href: "/admin/taches", label: "Tâches", group: "Production" },
   { key: "reseaux", href: "/admin/reseaux", label: "Réseaux", group: "Production" },
   { key: "planning", href: "/admin/planning", label: "Planning", group: "Production" },
+  { key: "editeur", href: "/admin/editeur", label: "MIKKO EDITOR", group: "Production" },
   { key: "administratif", href: "/admin/administratif", label: "Administratif", group: "Gestion" },
   { key: "notes", href: "/admin/notes", label: "Notes", group: "Gestion" },
   { key: "portfolio", href: "/admin/portfolio", label: "Portfolio", group: "Gestion" },

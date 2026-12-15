@@ -1369,6 +1369,25 @@ Rejoué en appelant la tâche planifiée `/api/cron/invoice-reminders` en local 
 | Admin | Fiche tâche après le refus | ✅ V2 avec pastille « 1 », comparaison, V1 repliée, gestion des fichiers | — | — | 2026-10-22 |
 | Téléphone | Grande vue d'annotation, 390 px | ✅ Image puis liste des corrections, aucun défilement horizontal | — | — | 2026-10-22 |
 
+## MIKKO EDITOR (2026-12-15)
+
+Vérifié sur le site en local (PostgreSQL, navigateur Chromium) avec un vrai
+flyer PSD de 24 Mo. Google n'étant pas joignable depuis l'environnement de
+développement, Drive et Google Fonts ont été exercés contre un faux serveur
+Google.
+
+| Fonction | Cas passant | Résultat | Cas bloquant | Résultat | Dernière validation |
+|---|---|---|---|---|---|
+| Accès | Clic sur « MIKKO EDITOR » dans le menu | ✅ Éditeur ouvert, polices et bibliothèques servies par le site | Page et API sans session, puis avec un faux cookie | ✅ Page : retour à la connexion ; API : 403 | 2026-12-15 |
+| Ouverture d'un PSD | Flyer de 18 calques | ✅ 8 textes modifiables calés au pixel près, 3 objets dynamiques, 3 formes vectorielles | Calque opaque posé sur tout le visuel | ✅ Signalé, bouton « Masquer ce calque » | 2026-12-15 |
+| Texte | Clic sur « SAMEDI 19 DÉCEMBRE », frappe ; couleur sur un seul caractère | ✅ Texte et portion modifiés | Police absente | ✅ Aperçu gardé, bouton vers la bibliothèque | 2026-12-15 |
+| Objet dynamique | Contenu PSB ouvert, modifié, renvoyé ; remplacement ; filtre modifiable ; contenu Illustrator | ✅ Visuel mis à jour, place et fusion gardées, tracés modifiables | Contenu lié externe, absent du PSD | Message prévu, non rejoué | 2026-12-15 |
+| Enregistrement PSD | Même flyer réécrit, relu par un logiciel tiers (psd-tools) | ✅ 8 textes, 3 objets dynamiques avec leurs fichiers, 3 formes | — | — | 2026-12-15 |
+| Polices | Zip de 3 polices ; Google « Bebas Neue » ; rechargement ; suppression | ✅ Enregistrées, retrouvées, supprimées | Fichier HTML nommé `.ttf` | ✅ 415 « Ce fichier n'est pas une police » | 2026-12-15 |
+| Drive, connexion | Consentement simulé | ✅ Compte connecté, retour dans l'éditeur | Retour Google forgé (mauvais `state`) | ✅ Refusé, aucun compte relié | 2026-12-15 |
+| Drive, fichiers | Dossier parcouru, PSD ouvert ; PSD de 23 Mo remplacé en 3 morceaux ; 4 JPEG dans un nouveau dossier | ✅ Fichiers reçus complets et relus | Nom `page.html` ; session d'envoi forgée | ✅ 400 dans les deux cas | 2026-12-15 |
+| Base | Migrations `editor_fonts` et `admin_drive_connection` sur une base neuve | ✅ Appliquées à la main par `psql` | — | — | 2026-12-15 |
+
 ## Points restant ouverts pour une prochaine passe de validation
 
 - Glisser-déposer et `<select>` natif du Kanban Prospection (limite outil, voir ci-dessus).
@@ -1466,3 +1485,4 @@ Rejoué en appelant la tâche planifiée `/api/cron/invoice-reminders` en local 
 - **Onglet Mail 2026-10-21** : aucune boîte Gmail connectée en local ; liste, lecture, rangement, envoi, transfert avec pièces jointes, brouillons, création de tâche / note et lecture d'e-mail par l'assistant sont à valider en production avec la vraie boîte, après reconnexion de Gmail.
 - **Éditeur de publication 2026-10-21** : réordonner et retirer un visuel (création et fiche), onglets de texte par réseau et enregistrement d'une modification vérifiés par compilation seulement ; dépôt d'une vidéo MP4 non rejoué.
 - **BAT 2026-10-22** : numérotation V3 après un 2e refus et passage en livrable final de la seule dernière version vérifiés par lecture du code ; refus d'une annotation par le serveur hors « À valider » non rejoué (l'écran ne la propose plus).
+- **MIKKO EDITOR** (2026-12-15) : PSD enregistré non rouvert dans Photoshop lui-même ; éditeur non testé dans Safari ; Google Drive et Google Fonts jamais exercés contre les vrais serveurs Google ; polices non testées sur le stockage S3 de production (même adaptateur que les notes) ; `prisma migrate deploy` non exécuté ici (moteur Prisma non téléchargeable), le SQL l'a été.

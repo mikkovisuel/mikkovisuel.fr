@@ -14,6 +14,10 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Démo de l'appli club : fichiers compilés par Expo, pas du code du site.
     "public/demo/**",
+    // MIKKO EDITOR : sources en JavaScript pur assemblées par son propre
+    // script, et bibliothèques tierces déjà compilées.
+    "mikko-editor/**",
+    "public/mikko-editor/**",
     // Client Prisma généré.
     "src/generated/**",
   ]),
