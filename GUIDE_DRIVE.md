@@ -23,6 +23,16 @@ de retour. Il reste une seule chose à faire, une seule fois.
 Si le compte à connecter n'est pas `mikko.visuel@gmail.com`, ajoute-le d'abord
 aux « Utilisateurs test » (Google Auth Platform → Audience).
 
+## Si l'éditeur redemande la connexion chaque semaine
+
+C'est une règle de Google : tant que l'application est au statut « Testing »,
+une autorisation expire au bout de 7 jours. L'éditeur repropose alors
+« Connecter Google Drive », un clic suffit et aucun fichier n'est perdu.
+(`GUIDE_GMAIL.md` dit l'inverse sur ce point ; la documentation de Google fait
+foi : support.google.com/cloud/answer/15549945.) Les statuts « In production »
+et « Personal » n'ont pas cette limite ; à voir dans Google Auth Platform →
+Audience.
+
 ## Ce que le site peut faire
 
 - Lire les fichiers et dossiers du Drive, y compris partagés.
