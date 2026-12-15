@@ -1381,6 +1381,7 @@ Google.
 | Accès | Clic sur « MIKKO EDITOR » dans le menu | ✅ Éditeur ouvert, polices et bibliothèques servies par le site | Page et API sans session, puis avec un faux cookie | ✅ Page : retour à la connexion ; API : 403 | 2026-12-15 |
 | Ouverture d'un PSD | Flyer de 18 calques | ✅ 8 textes modifiables calés au pixel près, 3 objets dynamiques, 3 formes vectorielles | Calque opaque posé sur tout le visuel | ✅ Signalé, bouton « Masquer ce calque » | 2026-12-15 |
 | Texte | Clic sur « SAMEDI 19 DÉCEMBRE », frappe ; couleur sur un seul caractère | ✅ Texte et portion modifiés | Police absente | ✅ Aperçu gardé, bouton vers la bibliothèque | 2026-12-15 |
+| Panneau Texte | Boutons Gauche / Centre / Droite | ✅ Libellés entiers, aucun débordement (corrigé après relecture : « Gauche » dépassait) | — (mise en forme) | — | 2026-12-15 |
 | Objet dynamique | Contenu PSB ouvert, modifié, renvoyé ; remplacement ; filtre modifiable ; contenu Illustrator | ✅ Visuel mis à jour, place et fusion gardées, tracés modifiables | Contenu lié externe, absent du PSD | Message prévu, non rejoué | 2026-12-15 |
 | Enregistrement PSD | Même flyer réécrit, relu par un logiciel tiers (psd-tools) | ✅ 8 textes, 3 objets dynamiques avec leurs fichiers, 3 formes | — | — | 2026-12-15 |
 | Polices | Zip de 3 polices ; Google « Bebas Neue » ; rechargement ; suppression | ✅ Enregistrées, retrouvées, supprimées | Fichier HTML nommé `.ttf` | ✅ 415 « Ce fichier n'est pas une police » | 2026-12-15 |
